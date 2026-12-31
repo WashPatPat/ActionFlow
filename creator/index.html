@@ -19,6 +19,29 @@ html,body{height:100%;overflow:hidden}
   });
 })();
 </script>
+<script id="creator-home-card-filter-fix">
+(function(){
+  var home=document.getElementById("homePage");
+  if(!home)return;
+  function apply(filter){
+    home.querySelectorAll("[data-filter-btn]").forEach(function(btn){
+      btn.classList.toggle("active",btn.dataset.filterBtn===filter);
+    });
+    home.querySelectorAll(".stat[data-filter]").forEach(function(card){
+      card.classList.toggle("active",card.dataset.filter===filter);
+    });
+    home.querySelectorAll("#projectList .project[data-stage]").forEach(function(row){
+      row.style.display=(filter==="all"||row.dataset.stage===filter)?"grid":"none";
+    });
+  }
+  home.querySelectorAll("[data-filter-btn]").forEach(function(btn){
+    btn.onclick=function(){apply(btn.dataset.filterBtn||"all")};
+  });
+  home.querySelectorAll(".stat[data-filter]").forEach(function(card){
+    card.onclick=function(){apply(card.dataset.filter||"all")};
+  });
+})();
+</script>
 </body></html>
 
 
